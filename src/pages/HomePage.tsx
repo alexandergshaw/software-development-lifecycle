@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import ProgramCard from '../components/ProgramCard'
 import './HomePage.css'
 
@@ -37,9 +38,9 @@ export default function HomePage() {
             everyone—whether you are starting fresh, changing careers, or transferring to a
             university.
           </p>
-          <a href="/programs" className="btn btn--secondary hero__cta">
+          <Link to="/programs" className="btn btn--secondary hero__cta">
             Explore Programs
-          </a>
+          </Link>
           {/*
            * TODO (WEB-104): Add a "Contact an Advisor" button here.
            *

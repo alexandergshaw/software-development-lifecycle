@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: ['**']
 
+permissions:
+  contents: read
+
 jobs:
   assignment-check:
     # Only run this job when the branch name starts with feature/WEB-104
