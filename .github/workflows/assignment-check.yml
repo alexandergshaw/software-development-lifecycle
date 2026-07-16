@@ -1,0 +1,28 @@
+name: Assignment Check (WEB-104)
+
+on:
+  pull_request:
+    branches: ['**']
+
+jobs:
+  assignment-check:
+    # Only run this job when the branch name starts with feature/WEB-104
+    if: startsWith(github.head_ref, 'feature/WEB-104')
+    name: WEB-104 Acceptance Criteria
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run assignment tests
+        run: npm run test:assignment
